@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+
+  /* background biru awan */
+  background: linear-gradient(180deg, #aee1ff, #d6f0ff, #ffffff);
+  position: relative;
+}
+
+/* efek awan */
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+
+  background: radial-gradient(circle, rgba(255,255,255,0.7) 20%, transparent 20%);
+  background-size: 200px 200px;
+
+  animation: cloudMove 60s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(200px); }
+}
+
+/* Amplop */
+.envelope {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 160px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  font-size: 18px;
+}
+
+/* Surat */
+.letter {
+  display: none;
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  max-height: 90vh; 
+  z-index: 2;
+
+  overflow-y: auto; 
+}
+
+/* Kertas binder */
+.paper {
+  position: relative;
+  width: 100%;
+  min-height: 300px; /* ⬅️ biar ga gepeng */
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+  box-sizing: border-box; /* ⬅️ penting */
+}
+
+/* Lubang binder */
+.holes {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+
+  background: radial-gradient(circle, #ccc 5px, transparent 6px) repeat-y;
+  background-size: 20px 40px;
+}
+
+/* Teks */
+#typingText {
+  margin-left: 30px;
+  font-size: 18px;
+  line-height: 28px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Emoji hujan */
+.emoji {
+  position: absolute;
+  top: -50px;
+  font-size: 22px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@media (max-width: 600px) {
+  .paper {
+    padding: 20px;
+  }
+
+  #typingText {
+    font-size: 16px;
+  }
+}
+
+.letter::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+  background: #aee1ff;
+  border-radius: 10px;
+}
